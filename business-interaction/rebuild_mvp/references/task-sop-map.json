@@ -1,0 +1,200 @@
+{
+  "business_version": "arrival-sop-foundation/20261116.1",
+  "current_requires_no_sops": true,
+  "data_dependencies_are_mandatory_reads": false,
+  "missing_scope_policy": "needs_scope; no blanket loading",
+  "schema": "arrival-task-sop-map/1",
+  "tasks": {
+    "carton_weight": {
+      "mode": "carton_weight",
+      "owners": [
+        "F05"
+      ],
+      "requires_explicit_schema": true,
+      "schemas": [
+        "arrival-carton-weight/1"
+      ],
+      "upstream": [
+        "arrival-quantity/1",
+        "arrival-price-tax/1"
+      ]
+    },
+    "confirmed_delivery": {
+      "mode": "confirmed_delivery",
+      "owners": [
+        "F05",
+        "F06",
+        "F09"
+      ],
+      "requires_explicit_schema": true,
+      "schemas": [
+        "arrival-confirmed-delivery/1"
+      ]
+    },
+    "dual_projection": {
+      "mode": "dual_projection",
+      "owners": [
+        "F05",
+        "F06",
+        "F08",
+        "F09"
+      ],
+      "requires_explicit_schema": true,
+      "schemas": [
+        "arrival-dual-projection/1"
+      ],
+      "upstream": [
+        "arrival-quantity/1",
+        "arrival-price-tax/1",
+        "arrival-carton-weight/1"
+      ]
+    },
+    "enrich_review": {
+      "mode": "enrich_review",
+      "owners": [],
+      "requires_explicit_features": true,
+      "schemas": [
+        "arrival-enrichment/1"
+      ]
+    },
+    "matching": {
+      "mode": "matching",
+      "name_search_completion_default": true,
+      "name_search_owners": [
+        "F08"
+      ],
+      "owners": [
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "schemas": [
+        "arrival-matching-mvp/1",
+        "arrival-name-search-evidence/1"
+      ]
+    },
+    "material": {
+      "mode": "enrich_review",
+      "owners": [
+        "F04"
+      ],
+      "schemas": [
+        "arrival-enrichment/1"
+      ]
+    },
+    "pictures": {
+      "mode": "enrich_review",
+      "owners": [
+        "F08"
+      ],
+      "schemas": [
+        "arrival-enrichment/1"
+      ]
+    },
+    "price_tax": {
+      "mode": "price_tax",
+      "owners": [
+        "F03",
+        "F06"
+      ],
+      "requires_explicit_schema": true,
+      "schemas": [
+        "arrival-price-tax/2"
+      ],
+      "upstream": [
+        "arrival-quantity/2"
+      ]
+    },
+    "quantity_conversion": {
+      "mode": "quantity_conversion",
+      "owners": [
+        "F03",
+        "F06"
+      ],
+      "requires_explicit_schema": true,
+      "schemas": [
+        "arrival-quantity/2"
+      ]
+    },
+    "review_return": {
+      "editable_fields": [
+        "E",
+        "F",
+        "G",
+        "H",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "AA"
+      ],
+      "field_owners": {
+        "AA": [
+          "F02"
+        ],
+        "E": [
+          "F08"
+        ],
+        "F": [
+          "F02",
+          "F04"
+        ],
+        "G": [
+          "F02",
+          "F04"
+        ],
+        "H": [
+          "F03"
+        ],
+        "N": [
+          "F04"
+        ],
+        "O": [
+          "F04"
+        ],
+        "P": [
+          "F03"
+        ],
+        "Q": [
+          "F02"
+        ],
+        "R": [
+          "F04"
+        ],
+        "S": [
+          "F04"
+        ],
+        "T": [
+          "F04"
+        ],
+        "U": [
+          "F06"
+        ],
+        "V": [
+          "F06"
+        ],
+        "W": [
+          "F06"
+        ],
+        "X": [
+          "F06"
+        ]
+      },
+      "mode": "review_return",
+      "owners": [
+        "F07"
+      ],
+      "schemas": [
+        "arrival-review-return/1"
+      ]
+    }
+  },
+  "unknown_task_policy": "reject"
+}

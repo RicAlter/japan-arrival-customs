@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0-ops.1.4",
+  "release": {"root": "C:/local/arrival-core", "manifest_sha256": "<pin>"},
+  "python": {"path": "C:/Python314/python.exe", "sha256": "<pin>"},
+  "runs": "C:/local/arrival-runs",
+  "library_home": "C:/local/arrival-data/library",
+  "renderer": {"backend": "xlsxwriter"},
+  "database": {"release_id": "<existing release>", "path": "D:/local/library.sqlite3", "sha256": "<pin>"},
+  "batches": {"EXAMPLE001": {"input_sha256": "<approved raw workbook SHA-256>"}},
+  "matching": {"layout_contract": "C:/local/arrival-layout-contract.json", "layout_sha256": "<pin>", "sources": []},
+  "delivery": {
+    "tax_history": {"path": "C:/local/tax-history.xlsx", "sha256": "<pin>"},
+    "tax_catalogue": {"path": "C:/local/tax-catalogue.xlsx", "sha256": "<pin>"},
+    "internal_template": {"path": "C:/local/internal-template.xlsx", "sha256": "<pin>"},
+    "vat_rate": "0.13"
+  }
+}

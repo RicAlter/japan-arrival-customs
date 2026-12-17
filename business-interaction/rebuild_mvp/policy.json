@@ -1,0 +1,123 @@
+{
+  "schema": "arrival-matching-policy/1",
+  "version": "2026-11-17-name-gap-v7",
+  "flow": "user_strict_v1",
+  "department_aliases": {
+    "手办部": "手办部",
+    "模型部": "万代部",
+    "万代部": "万代部"
+  },
+  "department_mapping_authority": "user confirmed: 万代就是模型部",
+  "opening_sources": "excluded_including_known_derivatives",
+  "matching_order": [
+    "business_code",
+    "business_pcs",
+    "business_japanese_name",
+    "actual_procurement_any_department",
+    "unresolved_japanese_full_sheet_search",
+    "user_judgment"
+  ],
+  "procurement_channel_roles": [
+    "business_summary",
+    "reviewed_basics",
+    "purchase_list",
+    "order_detail",
+    "purchase_order"
+  ],
+  "business_summary_semantics": {
+    "name": "产品/商品名称",
+    "specification": "规格/数量原文字段",
+    "price": "日元采购价/金额（日元）原值",
+    "channel": "渠道"
+  },
+  "master_code_pcs_price": "same master record JPY only; no procurement override",
+  "master_japanese_name_price": "master JPY first; CNY from actual purchase_list only when master price missing",
+  "prior_material_fields": [
+    "material",
+    "website_material",
+    "material_reference"
+  ],
+  "reviewed_basics_fields": [
+    "name",
+    "specification",
+    "reviewed_price",
+    "channel",
+    "category",
+    "material",
+    "website_material",
+    "material_reference",
+    "pack_reference",
+    "box_size",
+    "blind",
+    "yd"
+  ],
+  "completed_reference_fields": [
+    "category",
+    "material",
+    "website_material",
+    "material_reference",
+    "pack_reference",
+    "box_size",
+    "blind",
+    "box_count",
+    "total_pieces"
+  ],
+  "reviewed_YD_and_counts_scope": "same_code_japanese_name_carton_origin_and_original_quantity",
+  "completed_reference_price_channel_YD": "not_adopted",
+  "forbid_fuzzy_adoption": true,
+  "forbid_amount_quantity_price_derivation": true,
+  "forbid_model_business_inference": true,
+  "product_material_destination": "material_reference",
+  "specification_fallback": "explicitly_linked_procurement_sku_name_original_text_excluding_placeholders",
+  "unknown_values": [
+    "",
+    "0",
+    "无",
+    "未知",
+    "待补",
+    "待核",
+    "未查到",
+    "未找到",
+    "nan",
+    "None",
+    "null"
+  ],
+  "confirmed_values": "preserve all applicable operator-confirmed fields before automatic lookup; record conflicting new master candidates",
+  "yd_selection": {
+    "reissue_rule": "latest_valid_embedded_date_same_product_pack",
+    "date_format": "YYYYMMDD after YD letters; trailing digits are not date tie-breakers",
+    "reissue_markers": [
+      "再版",
+      "再贩",
+      "再販",
+      "再受注",
+      "再生産",
+      "再生产",
+      "reissue",
+      "rerelease"
+    ],
+    "optional_benefit_markers": [
+      "特典"
+    ],
+    "confirmed_YD": "preserve",
+    "same_date_multiple_YD": "remain_conflict"
+  },
+  "department_gate": "disabled_user_confirmed_department_irrelevant",
+  "procurement_name_priority": "actual purchase list name, order detail supplement; do not strip names or guess",
+  "japanese_name_search": {
+    "enabled": true,
+    "source": "audited business summaries confirmed by user as 至今报单汇总",
+    "exact_fields": [
+      "code",
+      "lookup_text",
+      "ja",
+      "name"
+    ],
+    "unresolved_search": "full_sheet_text",
+    "partial_hits": "evidence_only_no_auto_adoption"
+  },
+  "name_search_completion": {
+    "enabled": true,
+    "version": "name-gap-completion/20261117.1"
+  }
+}
